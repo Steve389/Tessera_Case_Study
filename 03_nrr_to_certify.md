@@ -13,13 +13,13 @@ Why a new model and not just a verified query or a change to `mrr_monthly`:
 - **Smaller blast radius.** `mrr_monthly` has other consumers. A new model changes none of them, which matters two weeks before the board pack.
 - **Testable and documented in one place.** The tests and the definition live next to the logic that implements them.
 
-I assume `mrr_monthly` data is correct (see assumptions), so I add tests and documentation to it but do not change its logic.
+I assume `mrr_monthly` passes the day-1 checks in [section 1](01_whats_going_on.md) (see assumptions), so I add tests and documentation to it but do not change its logic. If it fails, see the fail branch in section 1.
 
 ## SQL (Snowflake / dbt)
 
 ```sql
 -- models/marts/fct_nrr_yoy.sql
-with customer_month as (            -- rule 3: customer level, all motions
+with customer_month as (            -- rule 3: customer level, all motions (default, owner decision pending)
     select customer_id, month_end, sum(mrr_usd) as mrr_usd
     from {{ source('analytics', 'mrr_monthly') }}
     group by 1, 2
@@ -35,7 +35,7 @@ cohort as (                         -- rule 1: customers with MRR > 0 at P-1
 select
     last_day(dateadd(year, 1, c.base_month_end))                as period_end,
     sum(c.base_mrr)                                             as base_mrr_usd,
-    sum(coalesce(p.mrr_usd, 0))                                 as retained_mrr_usd,  -- rule 2: churn = 0
+    sum(coalesce(p.mrr_usd, 0))                                 as retained_mrr_usd,  -- rule 2: churn = 0. Default: lapsed contracts (e.g. C-4) count as churn; owner decision pending, see 02
     sum(coalesce(p.mrr_usd, 0)) / nullif(sum(c.base_mrr), 0)    as nrr,
     count(*)                                                    as cohort_customers,
     count_if(coalesce(p.mrr_usd, 0) = 0)                        as churned_customers
@@ -48,6 +48,16 @@ group by 1
 ```
 
 Quarter-end values (Q3 = Sep 30) are read from this table. A per-motion split is out of scope for now.
+
+## What changes if the CFO decides differently
+
+The model implements the defaults, because the decisions are not made at submission time. If the decisions arrive before the build, as planned, the model implements them instead.
+
+| If the CFO decides | What changes in `fct_nrr_yoy` |
+|---|---|
+| A pending renewal is not churn and is **excluded** from the cohort | Anti-join the cohort against a seed list of renewal-pending customers (from Sales) |
+| A pending renewal is **retained at its last MRR** | Same list, but add their last MRR to the numerator |
+| NRR is reported **by product** for the board | Match on customer and product instead of customer only (a bigger change: it alters the join) |
 
 ## How each sample customer is treated (Sep 2025 to Sep 2026)
 

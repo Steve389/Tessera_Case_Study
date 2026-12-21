@@ -5,7 +5,7 @@ Not for the two weeks before the board pack. This is the long-term fix behind th
 ## 0. Model consolidation
 `fct_nrr_yoy` ([section 3](03_nrr_to_certify.md)) is the quick fix. Longer term, fix or replace `mrr_monthly` with one documented and tested customer-month model that also carries:
 - `mrr_usd_12m_ago` for each customer-month.
-- Renewal columns from the CRM (status, expected close date), so a lapsed contract in negotiation is visible and not just a zero.
+- Renewal columns from the CRM (status, expected close date), so a lapsed contract in negotiation is visible and not just a zero. Once these exist, a grace period for pending renewals becomes a rule on these columns, replacing the manual seed list.
 
 NRR then becomes a plain metric: sum of `mrr_usd` divided by sum of `mrr_usd_12m_ago`, where `mrr_usd_12m_ago > 0`. NRR itself is not stored in the model, because it is a period-level ratio and the model's grain is customer and month. `fct_nrr_yoy` can then be retired or become a thin view.
 
