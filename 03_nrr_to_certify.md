@@ -97,7 +97,7 @@ On `fct_nrr_yoy`:
 
 ## Metadata and tests (dbt yml)
 
-Prototype of the documentation and tests that ship with the model. The unique-combination, range and recency tests come from `dbt_utils` (assumption 11).
+Prototype of the documentation and tests that ship with the model. The unique-combination, range and recency tests come from `dbt_utils` (assumption 11). The descriptions only reach the assistant if dbt writes them to Snowflake as table and column comments, so the project enables `+persist_docs: {relation: true, columns: true}` (assumption 7).
 
 ```yaml
 # models/sources.yml
