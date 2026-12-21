@@ -9,7 +9,7 @@ Definition: [02_nrr_definition.md](02_nrr_definition.md). Certified model: [03_n
 ## What I would change
 
 1. **Route NRR to the certified model.** For NRR the assistant reads `fct_nrr_yoy`. Raw `mrr_monthly` is not an allowed source for retention metrics.
-2. **Put the definition in the metadata.** The model and column descriptions carry the NRR definition, the cohort rule, the default comparison and the owner (CFO), so the assistant reads them with the table.
+2. **Put the definition in the metadata.** The model and column descriptions carry the NRR definition, the cohort rule, the default comparison and the owner (CFO), so the assistant reads them with the table. This needs dbt to write them to Snowflake as comments (`persist_docs`, see [section 3](03_nrr_to_certify.md)) and the assistant to read them. If it cannot, the definition is also placed in its instructions for now (assumption 7).
 3. **Add assistant rules.**
    - Always state the comparison used (e.g. "YoY, Sep 2025 to Sep 2026").
    - Use closed months only.
