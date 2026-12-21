@@ -1,6 +1,6 @@
 # Slack message to the CFO and the Head of RevOps
 
-Sent today. 93 words.
+Sent today. 93 words. Assumptions 1, 10: see [assumptions.md](assumptions.md).
 
 ---
 

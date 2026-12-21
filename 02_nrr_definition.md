@@ -1,5 +1,7 @@
 # NRR definition
 
+Assumptions 1, 2, 3, 4, 10: see [assumptions.md](assumptions.md).
+
 **Net Revenue Retention (NRR)** is the share of recurring revenue kept from a fixed group of customers after a period of time, including upgrades, downgrades and cancellations, and excluding new customers.
 
 ## Formula
@@ -28,7 +30,7 @@ Rules 1-6 above, plus: a downgrade to the free plan is contraction, not churn.
 
 ## Owner decisions
 
-Owner: CFO (see [assumptions](assumptions.md)).
+Owner: CFO (assumption 1).
 
 | Decision | Default until decided |
 |---|---|

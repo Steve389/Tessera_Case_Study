@@ -1,6 +1,6 @@
 # What would make me change my mind
 
-Whatever I recommend, these are the facts that would change it. Assumptions: [assumptions.md](assumptions.md).
+Whatever I recommend, these are the facts that would change it. Assumptions 5, 7, 9, 10: see [assumptions.md](assumptions.md).
 
 | My recommendation | What would change my mind | What I would do instead |
 |---|---|---|

@@ -1,6 +1,6 @@
 # What's going on
 
-Assumptions: [assumptions.md](assumptions.md).
+Assumptions 1, 4, 5, 9, 12: see [assumptions.md](assumptions.md).
 
 ## Why the two numbers differ
 

@@ -1,6 +1,6 @@
 # Making the assistant trustworthy
 
-Definition: [02_nrr_definition.md](02_nrr_definition.md). Certified model: [03_nrr_to_certify.md](03_nrr_to_certify.md). Assumptions: [assumptions.md](assumptions.md).
+Definition: [02_nrr_definition.md](02_nrr_definition.md). Certified model: [03_nrr_to_certify.md](03_nrr_to_certify.md). Assumptions 7, 8, 9: see [assumptions.md](assumptions.md).
 
 ## Should it be switched off?
 
