@@ -33,9 +33,10 @@ flowchart TD
   B -->|Needs time| E["Keep logic, ship definition and metadata,<br/>caveat the board number as provisional"]
 ```
 
-## The two weeks before the board pack (if the checks pass)
+## The two weeks before the board pack (after the checks pass)
 
-- **Days 1-2:** run the checks. Spend half a day on the assistant's answers about board-relevant metrics (see below). Hold the call with the CFO and Head of RevOps for the two owner decisions.
+- **Day 1:** send the Slack message to the CFO and Head of RevOps ([section 5](05_slack_message.md)).
+- **Days 1-2:** spend half a day on the assistant's answers about board-relevant metrics (see below). Hold the call with the CFO and Head of RevOps for the two owner decisions.
 - **Days 3-5:** build `fct_nrr_yoy`, the tests and the metadata ([section 3](03_nrr_to_certify.md)).
 - **Week 2:** point Finance's dashboard and the assistant at it, run the five-question check ([section 4](04_trustworthy_assistant.md)), and give the CFO a bridge from 104% to the new number. **The board number may move**, and the CFO should hear why before the pack locks.
 
