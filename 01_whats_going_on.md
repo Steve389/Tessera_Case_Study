@@ -19,7 +19,7 @@ No written definition existed, so both queries were reasonable guesses.
 3. How a lapsed contract with a renewal in negotiation (C-4) is treated. This is a decision for the CFO.
 4. No owner and no shared definition.
 
-**What does not:** the assistant's date and join errors (they affect the assistant only) and the later layers: semantic layer, context, evals.
+**What does not change the board number, but still matters:** the assistant's date and join errors. The board number comes from Finance's dashboard, so they do not affect it. They do affect trust in the assistant and what people have already shared, so I handle them in parallel ([section 4](04_trustworthy_assistant.md)). The later layers (semantic layer, context, evals) do not affect the board number either, and they wait.
 
 ## What I would check first
 
