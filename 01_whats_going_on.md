@@ -35,13 +35,15 @@ flowchart TD
 
 ## The two weeks before the board pack (if the checks pass)
 
-- **Days 1-2:** run the checks. Review the assistant's Slack history for its most-asked metrics. Hold the call with the CFO and Head of RevOps for the two owner decisions.
+- **Days 1-2:** run the checks. Spend half a day on the assistant's answers about board-relevant metrics (see below). Hold the call with the CFO and Head of RevOps for the two owner decisions.
 - **Days 3-5:** build `fct_nrr_yoy`, the tests and the metadata ([section 3](03_nrr_to_certify.md)).
 - **Week 2:** point Finance's dashboard and the assistant at it, run the five-question check ([section 4](04_trustworthy_assistant.md)), and give the CFO a bridge from 104% to the new number. **The board number may move**, and the CFO should hear why before the pack locks.
 
 ## The assistant
 
 I would keep it on, with NRR answers paused. Switching it off completely means weeks or months without a tool people already use, and they would probably go back to ad hoc SQL or unchecked spreadsheets. Any board-relevant metric with an ambiguous definition gets the same treatment as NRR: paused until certified.
+
+To find them, I spend half a day on the assistant's answers about board-relevant metrics (ARR, MRR, churn, and so on): search Slack, read the latest 20-30 answers, and compare them with Finance. I pause the ones that are wrong or ambiguous, as with NRR. If several are wrong, I switch the assistant off ([06](06_what_would_change_my_mind.md)). A full review comes later, with the question log.
 
 ## Deliberately later
 
