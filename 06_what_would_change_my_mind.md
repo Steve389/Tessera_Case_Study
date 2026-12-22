@@ -9,6 +9,6 @@ Whatever I recommend, these are the facts that would change it. Assumptions 5, 7
 | Lapsed contracts in renewal (C-4) count as churn | The CFO decides on a grace period | Apply a seed list of renewal-pending customers, excluded or retained at last MRR |
 | A new dbt model for NRR | dbt cannot be deployed before the pack locks | Ship the same SQL as a plain Snowflake view first. Move it to dbt, with tests and docs, after the board pack |
 | Keep the assistant on, with NRR answers paused | The week-1 Slack review finds wrong answers on several metrics, or the assistant cannot be restricted to an allow-list of tables | Switch the assistant off until the semantic layer exists |
-| The certified number is ready for the board | The five-question check ([section 4](04_trustworthy_assistant.md)) fails after metadata and rules are in place (especially question 5, the paraphrase), or the assistant and the dashboard disagree | Keep NRR answers paused and tell the CFO the number is Finance's only |
+| Tell the CFO the assistant can be trusted on NRR | The five-question check ([section 4](04_trustworthy_assistant.md)) fails after metadata and rules are in place (especially question 5, the paraphrase), or its NRR answer differs from the dashboard | Keep NRR answers paused, fix the cause, and re-run all five questions before telling the CFO |
 
 **What would not change my mind:** pressure to quote a number before the owner decisions are made. The number can be shared as provisional, with the decisions it depends on listed.
